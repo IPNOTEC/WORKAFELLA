@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLUBICLES - Collaboration Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --bg-color: #050505;
+        --text-primary: #E0E0E0;
+        --color-saffron: #FF9933;
+        --color-green: #138808;
+        --terminal-glow: rgba(255, 153, 51, 0.2);
+        --whatsapp-green: #25D366;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        font-family: 'VT323', monospace;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 95vh;
+        overflow-x: hidden;
+    }
+
+    #terminal-container {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        border: 2px solid #333;
+        background: #0a0a0a;
+        padding: 40px;
+        box-shadow: 0 0 30px var(--terminal-glow);
+        overflow: hidden;
+    }
+
+    #terminal-container::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(
+            to bottom,
+            rgba(255,255,255,0) 50%,
+            rgba(0,0,0,0.25) 50%
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 10;
+        opacity: 0.3;
+    }
+
+    @keyframes flicker {
+        0% { opacity: 0.97; }
+        50% { opacity: 1; }
+        100% { opacity: 0.98; }
+    }
+    .screen-content {
+        animation: flicker 0.15s infinite;
+        position: relative;
+        z-index: 5;
+    }
+
+    h1 {
+        font-family: 'Silkscreen', cursive;
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        color: var(--color-saffron);
+        text-shadow: 3px 3px 0px rgba(255, 153, 51, 0.3);
+        letter-spacing: -1px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        margin-top: 0;
+        color: var(--text-primary);
+        border-bottom: 1px dashed #333;
+        padding-bottom: 15px;
+        display: inline-block;
+    }
+
+    p {
+        font-size: 1.5rem;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+    }
+
+    .highlight-box {
+        border: 1px dashed var(--color-saffron);
+        padding: 20px;
+        margin: 30px 0;
+        background: rgba(255, 153, 51, 0.05);
+    }
+
+    .saffron { color: var(--color-saffron); }
+    .green { color: var(--color-green); }
+    .white { color: var(--text-primary); }
+
+    .brand-name {
+        font-weight: bold;
+        color: var(--color-green);
+        text-shadow: 0 0 5px rgba(19, 136, 8, 0.5);
+    }
+
+    .collaboration-section {
+        margin: 40px 0;
+        border-left: 4px solid var(--color-saffron);
+        padding-left: 20px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        font-family: 'Silkscreen', cursive;
+        font-size: 1.6rem;
+        color: var(--bg-color);
+        background-color: var(--color-saffron);
+        padding: 12px 30px;
+        text-decoration: none;
+        margin: 15px 10px 15px 0;
+        transition: all 0.3s ease;
+        border: 2px solid var(--color-saffron);
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .cta-button:hover {
+        background-color: transparent;
+        color: var(--color-saffron);
+        box-shadow: 0 0 20px var(--terminal-glow);
+        transform: translateY(-3px);
+    }
+
+    .whatsapp-button {
+        background-color: var(--whatsapp-green);
+        border-color: var(--whatsapp-green);
+    }
+    
+    .whatsapp-button:hover {
+        color: var(--whatsapp-green);
+    }
+
+    .links {
+        margin: 30px 0;
+        font-size: 1.3rem;
+    }
+    
+    .links a {
+        color: var(--color-saffron);
+        text-decoration: none;
+        margin-right: 20px;
+        border-bottom: 1px dotted #555;
+    }
+    
+    .links a:hover {
+        color: var(--color-green);
+        border-bottom: 1px solid var(--color-green);
+    }
+
+    .closing {
+        margin-top: 60px;
+        font-size: 2rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 12px;
+        height: 24px;
+        background-color: var(--color-saffron);
+        margin-left: 8px;
+        vertical-align: middle;
+        animation: blink 1s step-start infinite;
+    }
+    
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: var(--whatsapp-green);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.7);
+    }
+
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 153, 51, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(255, 153, 51, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 153, 51, 0); }
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.4rem; }
+        p { font-size: 1.2rem; }
+        .cta-button { 
+            font-size: 1.2rem; 
+            padding: 10px 20px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .closing { font-size: 1.5rem; }
+        #terminal-container { padding: 20px; }
+        .whatsapp-float {
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/916292306090?text=Hi%20Bharath,%20I%20saw%20your%20CLUBICLES%20collaboration%20proposal%20and%20would%20like%20to%20connect" 
+   class="whatsapp-float" 
+   target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<div id="terminal-container">
+    <div class="screen-content">
+        <div style="margin-bottom: 10px; opacity: 0.5;">> INITIATING COLLABORATION PROTOCOL v1.0...</div>
+        
+        <h1>COLLABORATION PROPOSAL</h1>
+        <h2><span class="saffron">CLUBICLES</span> → <span class="green">WORKAFELLA</span></h2>
+        
+        <p>
+            <span class="brand-name">CLUBICLES</span> is building India's largest network of co-working enthusiasts, space owners, and entrepreneur scouts. Our MVP is ready to disrupt the co-working space by creating <span class="saffron">micro spaces</span> across India.
+        </p>
+
+        <div class="highlight-box">
+            <p>We're not just a space aggregator – we're building a <span class="saffron">REAL CLUB</span> of entrepreneurs, creating the largest network of:</p>
+            <p>• Co-working space enthusiasts<br>
+               • Space owners & operators<br>
+               • Scout groups & community builders</p>
+        </div>
+
+        <div class="collaboration-section">
+            <h2 style="border: none; padding: 0; margin-bottom: 20px;">Collaboration Opportunity</h2>
+            <p>We seek <span class="saffron">mentorship, incubation support, or strategic collaboration</span> with <span class="green">WORKAFELLA</span> to accelerate our growth and create mutual value in the co-working ecosystem.</p>
+            
+            <div style="margin: 30px 0;">
+                <div class="cta-button pulse" onclick="scrollToContact()">
+                    LET'S START THE REVOLUTION
+                </div>
+                
+                <a href="https://wa.me/916292306090?text=Hi%20Bharath,%20I%20represent%20WORKAFELLA%20and%20would%20like%20to%20discuss%20the%20CLUBICLES%20collaboration%20proposal" 
+                   class="cta-button whatsapp-button" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i> CONNECT VIA WHATSAPP
+                </a>
+            </div>
+            
+            <div class="sub-cta" style="font-size: 1.3rem; color: #aaa;">
+                > Interested in exploring synergies? Let's connect for a 15-minute presentation.
+            </div>
+        </div>
+
+        <div class="links">
+            <strong>EXPLORE OUR PLATFORM:</strong><br>
+            <a href="http://www.clubicles.com" target="_blank">www.clubicles.com</a>
+            <a href="http://www.clubicles.club" target="_blank">www.clubicles.club</a>
+            <a href="https://linktr.ee/BharathBholeY" target="_blank">About Founder</a>
+        </div>
+
+        <div class="closing">
+            <span class="white">Ready to disrupt the co-working space?</span><br>
+            <span class="saffron">Let's build the future together.</span><span class="cursor"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Terminal typing effect
+    document.addEventListener('DOMContentLoaded', function() {
+        const terminal = document.querySelector('.screen-content');
+        
+        // Add subtle glitch effect
+        setInterval(() => {
+            const glitchChance = Math.random();
+            if (glitchChance > 0.98) {
+                terminal.style.transform = `translate(${Math.random()*2 - 1}px, ${Math.random()*2 - 1}px)`;
+                setTimeout(() => { terminal.style.transform = 'translate(0,0)'; }, 50);
+            }
+        }, 1000);
+        
+        // Add random terminal text effect
+        const initText = document.querySelector('div[style*="INITIATING"]');
+        if (initText) {
+            setTimeout(() => {
+                initText.innerHTML += ' [DONE]';
+            }, 800);
+            setTimeout(() => {
+                initText.innerHTML += '<br>> LOADING COLLABORATION MODULES...';
+            }, 1200);
+            setTimeout(() => {
+                initText.innerHTML += ' [COMPLETE]';
+            }, 1800);
+        }
+    });
+    
+    // Scroll to contact section function
+    function scrollToContact() {
+        const collaborationSection = document.querySelector('.collaboration-section');
+        collaborationSection.scrollIntoView({ behavior: 'smooth' });
+        
+        // Highlight the section
+        collaborationSection.style.animation = 'none';
+        setTimeout(() => {
+            collaborationSection.style.boxShadow = '0 0 30px rgba(255, 153, 51, 0.5)';
+            collaborationSection.style.transition = 'box-shadow 0.5s';
+            setTimeout(() => {
+                collaborationSection.style.boxShadow = 'none';
+            }, 1500);
+        }, 100);
+    }
+    
+    // Add click event to the "LET'S START THE REVOLUTION" button
+    document.querySelector('.pulse').addEventListener('click', scrollToContact);
+    
+    // WhatsApp button click tracking
+    document.querySelector('.whatsapp-float').addEventListener('click', function() {
+        console.log('WhatsApp button clicked - Collaboration Proposal');
+    });
+</script>
+
+</body>
+</html>
