@@ -17,6 +17,7 @@
         --color-green: #138808;
         --terminal-glow: rgba(255, 153, 51, 0.2);
         --whatsapp-green: #25D366;
+        --chakra-blue: #000080;
     }
 
     body {
@@ -221,6 +222,31 @@
         100% { box-shadow: 0 0 0 0 rgba(255, 153, 51, 0); }
     }
 
+    .presentation-link {
+        color: var(--chakra-blue);
+        text-decoration: underline;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: rgba(0, 0, 128, 0.1);
+        padding: 2px 8px;
+        border-radius: 3px;
+        display: inline-block;
+        margin-top: 10px;
+    }
+    
+    .presentation-link:hover {
+        color: #4a4aff;
+        background-color: rgba(0, 0, 128, 0.2);
+        text-shadow: 0 0 8px rgba(74, 74, 255, 0.5);
+        transform: translateY(-2px);
+    }
+    
+    .presentation-link i {
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
     @media (max-width: 600px) {
         h1 { font-size: 2rem; }
         h2 { font-size: 1.4rem; }
@@ -239,6 +265,10 @@
             width: 50px;
             height: 50px;
             font-size: 24px;
+        }
+        .presentation-link {
+            font-size: 1.1rem;
+            padding: 3px 6px;
         }
     }
 </style>
@@ -287,7 +317,12 @@
             </div>
             
             <div class="sub-cta" style="font-size: 1.3rem; color: #aaa;">
-                > Interested in exploring synergies? Let's connect for a 15-minute presentation.
+                > Interested in exploring synergies? 
+                <a href="https://www.canva.com/design/DAGztZPFhOE/8VfzP3ZqE1wbB-8RhRAFlQ/view?utm_content=DAGztZPFhOE&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=heb6cedcc61" 
+                   target="_blank" 
+                   class="presentation-link">
+                    <i class="fas fa-external-link-alt"></i> View 15-minute Pitch Presentation
+                </a>
             </div>
         </div>
 
@@ -356,6 +391,11 @@
     // WhatsApp button click tracking
     document.querySelector('.whatsapp-float').addEventListener('click', function() {
         console.log('WhatsApp button clicked - Collaboration Proposal');
+    });
+    
+    // Presentation link click tracking
+    document.querySelector('.presentation-link').addEventListener('click', function() {
+        console.log('Pitch presentation link clicked');
     });
 </script>
 
